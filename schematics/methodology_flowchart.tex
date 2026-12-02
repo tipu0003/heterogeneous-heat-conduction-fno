@@ -1,0 +1,165 @@
+\documentclass[tikz,border=1.3mm]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{ink}{HTML}{1F3341}
+\definecolor{marine}{HTML}{256395}
+\definecolor{green}{HTML}{08766D}
+\definecolor{source}{HTML}{BB4D2A}
+\definecolor{gold}{HTML}{B17A15}
+\definecolor{sand}{HTML}{F2E4BD}
+\definecolor{muted}{HTML}{526873}
+\definecolor{linecol}{HTML}{B6C8CD}
+\newcommand{\bodyfont}{\sffamily\fontsize{8.5}{9.8}\selectfont}
+\newcommand{\labelfont}{\sffamily\fontsize{8}{9.2}\selectfont}
+\newcommand{\subfont}{\sffamily\bfseries\fontsize{9}{10.5}\selectfont}
+\newcommand{\panelfont}{\sffamily\bfseries\fontsize{10}{11.5}\selectfont}
+\tikzset{every node/.style={font=\bodyfont,text=ink,inner sep=.4mm},
+  lhs/.style={anchor=west,align=left},mid/.style={align=center},
+  arr/.style={line width=.7pt,-{Latex[length=1.8mm,width=1.22mm]},draw=ink},
+  smallarr/.style={line width=.53pt,-{Latex[length=1.4mm,width=1mm]},draw=muted},
+  branch/.style={line width=.7pt,draw=ink,rounded corners=.65mm},
+  axis/.style={draw=muted,line width=.38pt},head/.style={lhs,font=\panelfont},
+  sub/.style={lhs,font=\subfont},note/.style={lhs,font=\labelfont},
+  linehint/.style={draw=linecol,line width=.45pt}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (165,128);
+% The first ordinary test case supplies the material geometry, source contours
+% and temperature slice. The field contours and the mesh have separate roles.
+\node[head] at (0,125) {(a) Thermal fields and neural training};
+\node[anchor=east,font=\labelfont,text=muted] at (165,125) {640 training, 96 validation and 224 development cases};
+\draw[linehint] (0,122.5)--(165,122.5);
+\node[sub] at (0,118.8) {Conductivity and heating};
+\node[sub] at (55.5,118.8) {Heat-balance decomposition};
+\node[sub] at (114.8,118.8) {Fourier neural operator};
+\begin{scope}[shift={(1,99)},x=16mm,y=16mm]
+\fill[sand] (0,0) rectangle (1,1);
+\fill[marine] (0.04255,0.57447) rectangle (0.19149,0.59574);
+\fill[marine] (0.04255,0.59574) rectangle (0.19149,0.61702);
+\fill[marine] (0.04255,0.61702) rectangle (0.19149,0.63830);
+\fill[marine] (0.04255,0.63830) rectangle (0.19149,0.65957);
+\fill[marine] (0.04255,0.65957) rectangle (0.19149,0.68085);
+\fill[marine!65] (0.14894,0.36170) rectangle (0.25532,0.38298);
+\fill[marine!65] (0.14894,0.38298) rectangle (0.25532,0.40426);
+\fill[marine!65] (0.14894,0.40426) rectangle (0.25532,0.42553);
+\fill[marine!65] (0.14894,0.42553) rectangle (0.25532,0.44681);
+\fill[marine!65] (0.14894,0.44681) rectangle (0.25532,0.46809);
+\fill[marine!65] (0.14894,0.46809) rectangle (0.25532,0.48936);
+\fill[marine!65] (0.14894,0.48936) rectangle (0.25532,0.51064);
+\fill[marine!65] (0.14894,0.51064) rectangle (0.25532,0.53191);
+\fill[green!72] (0.10638,0.53191) rectangle (0.17021,0.55319);
+\fill[green!72] (0.10638,0.55319) rectangle (0.17021,0.57447);
+\fill[green!72] (0.10638,0.68085) rectangle (0.17021,0.70213);
+\draw[source,line width=.44pt] plot coordinates {(0.011,0.41) (0.033,0.372) (0.074,0.334) (0.117,0.313) (0.16,0.306) (0.202,0.311) (0.249,0.33) (0.287,0.36) (0.313,0.394) (0.334,0.436) (0.349,0.5) (0.351,0.543) (0.348,0.585) (0.331,0.649) (0.309,0.691) (0.287,0.719) (0.245,0.751) (0.202,0.765) (0.138,0.761) (0.096,0.741) (0.063,0.713) (0.032,0.671) (0.011,0.628) (0.011,0.627)};
+\draw[source,line width=.44pt] plot coordinates {(0.989,0.566) (0.977,0.628) (0.953,0.67) (0.926,0.699) (0.883,0.726) (0.84,0.74) (0.777,0.752) (0.734,0.765) (0.691,0.782) (0.628,0.781) (0.597,0.755) (0.584,0.713) (0.59,0.67) (0.592,0.606) (0.568,0.564) (0.543,0.527) (0.521,0.485) (0.511,0.436) (0.521,0.387) (0.543,0.348) (0.585,0.311) (0.628,0.294) (0.691,0.294) (0.734,0.309) (0.777,0.33) (0.819,0.355) (0.862,0.379) (0.904,0.405) (0.939,0.436) (0.968,0.476) (0.985,0.521) (0.989,0.56)};
+\draw[ink,line width=.65pt] (0,0) rectangle (1,1);
+\draw[marine,densely dashed,line width=.45pt] (0,15/47)--(1,15/47);
+\end{scope}
+\node[note] at (19.2,112.0) {Insulated square};
+\node[note] at (19.2,107.3) {Internal heat $q$};
+\node[note] at (19.2,102.6) {Cooling $\beta u$};
+\draw[arr] (46.7,107.5)--(53.6,107.5);
+\begin{scope}[shift={(58.4,106.5)},x=31mm,y=17mm]
+\fill[marine!19] (0,0) -- plot coordinates {(0.0000,-0.2869) (0.0213,-0.2844) (0.0426,-0.2783) (0.0638,-0.2709) (0.0851,-0.2646) (0.1064,-0.2620) (0.1277,-0.2647) (0.1489,-0.2735) (0.1702,-0.2878) (0.1915,-0.3059) (0.2128,-0.3263) (0.2340,-0.3478) (0.2553,-0.3696) (0.2766,-0.3912) (0.2979,-0.4120) (0.3191,-0.4304) (0.3404,-0.4444) (0.3617,-0.4514) (0.3830,-0.4491) (0.4042,-0.4357) (0.4255,-0.4096) (0.4468,-0.3697) (0.4681,-0.3158) (0.4894,-0.2481) (0.5106,-0.1682) (0.5319,-0.0786) (0.5494,0.0000)} -- cycle;
+\fill[source!22] (0.5494,0) -- plot coordinates {(0.5532,0.0170) (0.5745,0.1141) (0.5958,0.2076) (0.6170,0.2922) (0.6383,0.3635) (0.6596,0.4182) (0.6809,0.4544) (0.7021,0.4723) (0.7234,0.4730) (0.7447,0.4592) (0.7660,0.4338) (0.7872,0.3998) (0.8085,0.3603) (0.8298,0.3176) (0.8511,0.2740) (0.8723,0.2312) (0.8936,0.1910) (0.9149,0.1551) (0.9362,0.1248) (0.9574,0.1017) (0.9787,0.0871) (1.0000,0.0820)} -- (1,0) -- cycle;
+\draw[ink,line width=.88pt] plot coordinates {(0.0000,-0.2869) (0.0213,-0.2844) (0.0426,-0.2783) (0.0638,-0.2709) (0.0851,-0.2646) (0.1064,-0.2620) (0.1277,-0.2647) (0.1489,-0.2735) (0.1702,-0.2878) (0.1915,-0.3059) (0.2128,-0.3263) (0.2340,-0.3478) (0.2553,-0.3696) (0.2766,-0.3912) (0.2979,-0.4120) (0.3191,-0.4304) (0.3404,-0.4444) (0.3617,-0.4514) (0.3830,-0.4491) (0.4042,-0.4357) (0.4255,-0.4096) (0.4468,-0.3697) (0.4681,-0.3158) (0.4894,-0.2481) (0.5106,-0.1682) (0.5319,-0.0786) (0.5532,0.0170) (0.5745,0.1141) (0.5958,0.2076) (0.6170,0.2922) (0.6383,0.3635) (0.6596,0.4182) (0.6809,0.4544) (0.7021,0.4723) (0.7234,0.4730) (0.7447,0.4592) (0.7660,0.4338) (0.7872,0.3998) (0.8085,0.3603) (0.8298,0.3176) (0.8511,0.2740) (0.8723,0.2312) (0.8936,0.1910) (0.9149,0.1551) (0.9362,0.1248) (0.9574,0.1017) (0.9787,0.0871) (1.0000,0.0820)};
+\draw[axis,densely dashed] (0,0)--(1,0);
+\draw[axis] (0,-.47)--(0,.56);
+\end{scope}
+\node[note,text=marine] at (91,106.4) {$\mu=Q/H$};
+\node[note] at (68,113.7) {$u_h$};
+\draw[smallarr,dashed] (107.0,107.5)--(114.4,107.5);
+\begin{scope}[shift={(116.2,101)}]
+\foreach \xx in {0,2,4,6}{
+  \filldraw[fill=source!12,draw=source!88,line width=.5pt]
+    (\xx,0)--++(8,1.4)--++(0,11.2)--++(-8,-1.4)--cycle;
+}
+\foreach \j in {1,...,3}{
+  \draw[source!52,line width=.30pt] (6,{2.8*\j})--(14,{2.8*\j+1.4});
+}
+\end{scope}
+\node[note] at (133,112.1) {5 input channels};
+\node[note] at (133,107.4) {4 Fourier layers};
+\node[note] at (133,102.7) {$\ell_2+0.3\,\ell_A$};
+\node[note] at (0,94.5) {Bilinear finite-element reference};
+\node[note] at (55.5,94.5) {$u_h=\mu+s w_h,\quad \int_\Omega\beta w_h=0$};
+\node[note] at (114.8,94.5) {Learn the scaled fluctuation $w_h$};
+% The trained prediction and the balance-only initialization have separate origins.
+\draw[arr,draw=source!85] (144,92.3)--(144,77.6);
+\node[head] at (0,86.8) {(b) Paired initial fields and Galerkin corrections};
+\draw[linehint] (0,84.3)--(118.5,84.3);
+\node[sub] at (120,80.5) {Two starts};
+\draw[source,line width=1.10pt] (120.5,74.4)--(123,74.4)--(125,75.6)--(127.2,73.7)--(129.7,76.3);
+\node[note] at (131.2,75.0) {Projected FNO};
+\node[note] at (131.2,71.2) {$z^{(0)}=s P_b\widehat w$};
+\draw[marine,line width=1.08pt] (120.5,64.5)--(129.7,64.5);
+\node[note] at (131.2,65.1) {Uniform temperature};
+\node[note] at (131.2,61.1) {$z^{(0)}=0$};
+\draw[branch] (119,75)--(116.4,75)--(116.4,65)--(119,65);
+\draw[arr,rounded corners=1mm] (116.4,70)--(113.5,70)--(113.5,58)--(47,58)--(47,65);
+
+\node[sub] at (61.4,80.5) {Shared Galerkin correction};
+% The normalized harmonic extension for trace 1 on the right conducting region.
+% Cell columns 23,24,25 (of 47) form the first barrier.
+\begin{scope}[shift={(61.9,61.3)},x=21mm,y=14mm]
+\fill[marine!13] (0,0) rectangle (23/47,1);
+\fill[sand] (23/47,0) rectangle (26/47,1);
+\fill[green!16] (26/47,0) rectangle (1,1);
+\draw[line width=.66pt,ink] (0,0) rectangle (1,1);
+\draw[green,line width=1.1pt] (0,.08)--(23/47,.08)--(26/47,.92)--(1,.92);
+\end{scope}
+\node[note] at (85.3,73.6) {Geometric grid};
+\node[note] at (85.3,69.4) {$+\,$harmonic modes};
+\node[note] at (85.3,65.1) {across barriers};
+\draw[smallarr,draw=green,rounded corners=.65mm] (60.5,72.3)--(59.5,72.3)--(59.5,76.5)--(18.5,76.5)--(18.5,71.1);
+\draw[smallarr,draw=green] (37.5,76.5)--(37.5,71.1);
+
+\node[sub] at (0,80.5) {Successive candidate fields};
+\foreach \x/\n in {47/0,28/1,9/2}{
+  \draw[draw=green,fill=green!10,line width=.65pt] (\x,70) circle (4.5);
+  \node[mid] at (\x,70) {$z^{(\n)}$};
+}
+\draw[arr] (42,70)--(33,70);
+\draw[arr] (23,70)--(14,70);
+\node[mid,font=\labelfont] at (25,60.2) {One cycle per arrow};
+\draw[linehint] (0,55.8)--(165,55.8);
+\node[head] at (0,51.7) {(c) Accuracy at fixed work and adaptive error control};
+% One experiment fixes the cycle count. The other checks every candidate in order.
+\draw[green,line width=1.0pt] (.7,46.8)--(78.9,46.8);
+\draw[marine,line width=1.0pt] (84.8,46.8)--(164.4,46.8);
+\node[sub,text=green] at (.3,43.3) {Fixed budget};
+\node[sub,text=marine] at (84.6,43.3) {Adaptive tolerance};
+\node[note] at (.3,37.8) {Evaluate the field after two cycles against the Q1 reference.};
+\begin{scope}[shift={(1.6,26.5)}]
+  \draw[axis] (0,.3)--(0,5.9) (0,.3)--(10,.3);
+  \draw[green,line width=.7pt] (0,2)..controls (3.7,2.0) and (5.2,5.7)..(7.1,4.9)..controls (8.7,4.4) and (9.2,3.0)..(10,3.0);
+  \draw[marine,densely dashed,line width=.67pt] (0,2.2)..controls (3.7,2.6) and (5.3,5.1)..(7.1,4.5)..controls (8.7,4.1) and (9.2,3.0)..(10,3.25);
+\end{scope}
+\node[note] at (12.3,29.5) {$u,\;u-\mu$};
+\begin{scope}[shift={(32.3,26.3)}]
+  \foreach \xx/\yy/\vx/\vy in {0/0/2.7/2.1,0/3.8/2.8/1.3,3.6/0/1.8/2.5,3.6/3.8/1.9/2.1}{
+    \draw[-{Latex[length=1.0mm,width=.75mm]},draw=green,line width=.55pt] (\xx,\yy)--++(\vx,\vy);
+  }
+\end{scope}
+\node[note] at (39.7,29.5) {$\boldsymbol{j}$};
+\node[note] at (48.1,29.5) {$\lVert e\rVert_K$};
+\draw[green,line width=.8pt] (64.0,29.5) circle (2.5) (64.0,31.6)--(64.0,29.5)--(65.35,28.75);
+\node[note] at (67.4,29.5) {CPU time};
+\node[note] at (84.7,37.8) {Test the bound at $z^{(0)},\,z^{(1)}$ and $z^{(2)}$ in turn.};
+\path[draw=marine,fill=marine!6,line width=.6pt] (85,29.4)--(95,34.1)--(105,29.4)--(95,24.7)--cycle;
+\node[mid,font=\labelfont] at (95,29.4) {$\leq2\%$?};
+\draw[smallarr] (105.5,29.4)--(112.5,29.4); 
+\node[note,text=green] at (113.6,29.4) {Accept};
+\draw[smallarr,rounded corners=.65mm] (95,24.2)--(95,22.2)--(101.1,22.2);
+\node[note] at (102.0,22.2) {Continue to the next field or to AMG--PCG.};
+\fill[marine!5] (0,0) rectangle (165,17.4);
+\node[sub] at (1.8,13.1) {Test configurations};
+\node[note] at (1.8,6.0) {$7\times256=1{,}792$};
+\draw[linehint] (45,3.2)--(45,14.3);
+\node[sub] at (48.5,13.1) {Original mesh};
+\node[note] at (48.5,6.0) {$48\times48$ nodes per configuration};
+\draw[linehint] (99,3.2)--(99,14.3);
+\node[sub] at (102.4,13.1) {Mesh refinement};
+\node[note] at (102.4,6.0) {112 repeat evaluations at $N=96,192$};
+\end{tikzpicture}
+\end{document}

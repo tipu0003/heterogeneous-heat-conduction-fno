@@ -52,7 +52,23 @@ python replay/src/make_native_figures.py --root replay/experiments --stage test 
 python replay/src/summarize_errors.py --root replay/experiments --output replay/tables
 ```
 
-To retrain, run `prepare_data.py --stage fit` in a separate empty experiment root and then run `learn_thermal.py --help` to select the architecture, target, seeds and device. Training used 110 epochs and batches of 24. The lowest validation loss determined the selected weights. The CUDA training path samples GPU temperature through `nvidia-smi`. The CPU path does not require that program. The matched architecture benchmark uses 16 workers for field evaluation and times the solvers sequentially on one thread. Recorded wall times describe the original hardware.
+For new fits, generate the fitting data in a separate root and train each target and architecture combination. These commands use the three original seeds and fit all 27 networks. For CPU training, replace `cuda` with `cpu`.
+
+```sh
+python src/prepare_data.py --root refit/experiments --stage fit --workers 4
+python src/learn_thermal.py --root refit/experiments --architecture FNO --variants raw normalized centered factored factored_energy --seeds 11 23 47 --device cuda
+python src/learn_thermal.py --root refit/experiments --architecture UNet --variants normalized factored_energy --seeds 11 23 47 --device cuda
+python src/learn_thermal.py --root refit/experiments --architecture DeepONet --variants normalized factored_energy --seeds 11 23 47 --device cuda
+```
+
+To evaluate the two energy-trained architecture controls alone, generate the confirmation cases using the same experiment root, then run the following command. In the full replay above, `benchmark_ensemble.py` performs this step before it combines the architecture results and runs the timings.
+
+```sh
+python src/prepare_data.py --root refit/experiments --stage confirm --workers 4
+python src/evaluate_thermal.py --root refit/experiments --stage test --variants UNet_factored_energy DeepONet_factored_energy --seeds 11 23 47 --workers 4 --output refit/experiments/evaluation_architectures
+```
+
+Training used 110 epochs and batches of 24. The lowest validation loss determined the selected weights. The CUDA training path samples GPU temperature through `nvidia-smi`. The CPU path does not require that program. The matched architecture benchmark uses 16 workers for field evaluation and times the solvers sequentially on one thread. Recorded wall times describe the original hardware.
 
 The development comparison can be repeated with `python src/explore_contrast_modes.py --root development_inputs`. It uses 32 development barrier cases and the first eight material cases. The test records use separate seeds.
 

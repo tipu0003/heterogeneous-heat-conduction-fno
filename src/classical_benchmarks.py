@@ -8,11 +8,9 @@ Cold-operator and repeated-load results are separate. In repeated-load tests,
 conductivity and cooling stay fixed while independently generated source
 fields change. Factorizations or preconditioners are reused explicitly.
 
-Examples
---------
-python classical_benchmarks.py --root D:/.../Research_2026_12_02 --cases 12
-python classical_benchmarks.py --root D:/.../Research_2026_12_02 \
-  --prediction-dir D:/.../predictions --warm-keys factored_energy
+Example
+-------
+python src/classical_benchmarks.py --root replay/experiments --cases 12
 
 Prediction files: <prediction-dir>/<dataset>.npz. Each requested warm key is
 an array (cases,N,N), representing a fluctuation by default. A matching seed

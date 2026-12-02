@@ -14,7 +14,7 @@ VTU export itself has no meshio or VTK dependency.
 
 Examples
 --------
-python independent_fem.py verify --native-source ../source/fem_cpu.py \
+python src/independent_fem.py verify --native-source legacy_evidence/source/fem_cpu.py \
     --output independent_verification.json
 python independent_fem.py export --case-npz selected_fields.npz \
     --output selected_fields.vtu --prediction-keys balanced corrected
