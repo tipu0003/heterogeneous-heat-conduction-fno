@@ -1,0 +1,99 @@
+\documentclass[tikz,border=1.4mm]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usetikzlibrary{arrows.meta,calc,patterns,shapes.geometric,positioning}
+\definecolor{ink}{HTML}{1E2B3A}
+\definecolor{steel}{HTML}{587082}
+\definecolor{violet}{HTML}{593694}
+\definecolor{blueop}{HTML}{2865AA}
+\definecolor{learn}{HTML}{B94724}
+\definecolor{tealop}{HTML}{007B70}
+\definecolor{gold}{HTML}{DC9C18}
+\definecolor{paperblue}{HTML}{EFF6F9}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\txt}{\fontsize{9.0}{10.5}\selectfont}
+\newcommand{\stxt}{\fontsize{8.1}{9.4}\selectfont}
+\newcommand{\panel}{\bfseries\fontsize{9.8}{11.3}\selectfont}
+\tikzset{
+  arr/.style={-{Latex[length=2.0mm,width=1.35mm]},draw=ink,line width=.70pt},
+  wires/.style={draw=ink,line width=.70pt},
+  axis/.style={-{Latex[length=1.4mm,width=1.0mm]},draw=ink,line width=.53pt},
+  guide/.style={draw=steel,line width=.40pt,densely dashed},
+  label/.style={inner sep=0pt,align=center},
+  leftlabel/.style={inner sep=0pt,anchor=west,align=left}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\txt,text=ink,line cap=round,line join=round]
+
+\path[use as bounding box] (0,0) rectangle (164,102);
+\node[leftlabel,font=\panel] at (0,99) {(a) Conducting regions};
+\node[leftlabel,font=\panel] at (57,99) {(b) Harmonic extensions};
+\node[leftlabel,font=\panel] at (127,99) {(c) Coarse basis};
+% The first barrier case has 47 cells per axis. Columns 23--25 form the barrier.
+\begin{scope}[shift={(4,58)},x=34mm,y=34mm]
+ \fill[blueop!18] (0,0) rectangle (23/47,1);
+ \fill[gold!58] (23/47,0) rectangle (26/47,1);
+ \fill[tealop!27] (26/47,0) rectangle (1,1);
+ \fill[pattern=north east lines,pattern color=learn!68] (23/47,0) rectangle (26/47,1);
+ \draw[ink,line width=.85pt] (0,0) rectangle (1,1);
+ \draw[steel,densely dashed,line width=.6pt] (0,23/47)--(1,23/47);
+ \node[label,text=blueop] at (.24,.69) {$R_1$};
+ \node[label,text=tealop] at (.78,.69) {$R_2$};
+ \node[leftlabel,font=\stxt] at (1.04,23/47) {$y=23/47$};
+\end{scope}
+\node[label,font=\stxt] at (22,54) {low-$k$ band};
+\draw[steel,line width=.5pt] (21.7,56.1)--(21.7,60.6);
+\draw[axis] (60,60)--(110.7,60) node[right,inner sep=.5mm] {$x$};
+\draw[axis] (60,60)--(60,91.3) node[above,inner sep=.6mm] {$h$};
+\node[label,font=\stxt,anchor=east] at (58.8,61) {0};
+\node[label,font=\stxt,anchor=east] at (58.8,89.0) {1};
+\node[label,font=\stxt] at (107,57.0) {1};
+\fill[gold!24] ({60+47*23/47},60.7) rectangle ({60+47*26/47},89.3);
+\draw[violet,line width=.92pt,] plot coordinates {(60.000,60.900) (61.000,60.900) (62.000,60.900) (63.000,60.900) (64.000,60.900) (65.000,60.900) (66.000,60.900) (67.000,60.900) (68.000,60.900) (69.000,60.900) (70.000,60.900) (71.000,60.900) (72.000,60.900) (73.000,60.900) (74.000,60.900) (75.000,60.900) (76.000,60.900) (77.000,60.900) (78.000,60.900) (79.000,60.900) (80.000,60.900) (81.000,60.900) (82.000,60.900) (83.000,60.900) (84.000,70.267) (85.000,79.633) (86.000,89.000) (87.000,89.000) (88.000,89.000) (89.000,89.000) (90.000,89.000) (91.000,89.000) (92.000,89.000) (93.000,89.000) (94.000,89.000) (95.000,89.000) (96.000,89.000) (97.000,89.000) (98.000,89.000) (99.000,89.000) (100.000,89.000) (101.000,89.000) (102.000,89.000) (103.000,89.000) (104.000,89.000) (105.000,89.000) (106.000,89.000) (107.000,89.000)};
+\draw[learn,line width=.92pt,dashed] plot coordinates {(60.000,60.900) (61.000,60.900) (62.000,60.900) (63.000,60.900) (64.000,60.900) (65.000,60.900) (66.000,60.900) (67.000,60.900) (68.000,60.900) (69.000,60.900) (70.000,60.900) (71.000,60.900) (72.000,60.900) (73.000,60.900) (74.000,60.900) (75.000,60.900) (76.000,60.900) (77.000,60.900) (78.000,60.900) (79.000,60.900) (80.000,60.900) (81.000,60.900) (82.000,60.900) (83.000,60.900) (84.000,66.082) (85.000,71.263) (86.000,76.445) (87.000,77.043) (88.000,77.640) (89.000,78.238) (90.000,78.836) (91.000,79.434) (92.000,80.032) (93.000,80.630) (94.000,81.228) (95.000,81.826) (96.000,82.423) (97.000,83.021) (98.000,83.619) (99.000,84.217) (100.000,84.815) (101.000,85.413) (102.000,86.011) (103.000,86.609) (104.000,87.206) (105.000,87.804) (106.000,88.402) (107.000,89.000)};
+\draw[tealop,line width=.92pt,dash dot] plot coordinates {(60.000,60.900) (61.000,60.900) (62.000,60.900) (63.000,60.900) (64.000,60.900) (65.000,60.900) (66.000,60.900) (67.000,60.900) (68.000,60.900) (69.000,60.900) (70.000,60.900) (71.000,60.900) (72.000,60.900) (73.000,60.900) (74.000,60.900) (75.000,60.900) (76.000,60.900) (77.000,60.900) (78.000,60.900) (79.000,60.900) (80.000,60.900) (81.000,60.900) (82.000,60.900) (83.000,60.900) (84.000,65.484) (85.000,70.067) (86.000,74.651) (87.000,74.651) (88.000,74.651) (89.000,74.651) (90.000,74.651) (91.000,74.651) (92.000,74.651) (93.000,74.651) (94.000,74.651) (95.000,74.651) (96.000,74.651) (97.000,74.651) (98.000,74.651) (99.000,74.651) (100.000,74.651) (101.000,74.651) (102.000,74.651) (103.000,74.651) (104.000,74.651) (105.000,74.651) (106.000,74.651) (107.000,74.651)};
+
+\foreach \x/\c/\sty/\t in {61/violet/solid/1,78/learn/dashed/x,95/tealop/dash dot/y}{
+ \draw[\c,\sty,line width=1.04pt] (\x,52.8)--++(5.2,0);
+ \node[leftlabel,font=\stxt] at (\x+6.5,52.8) {$\t$};
+}
+\node[label,font=\stxt] at (83,47.8) {prescribed trace on $R_2$};
+% The number of geometric columns is compressed in this sketch.
+\begin{scope}[shift={(129,62)}]
+ \fill[blueop!20] (0,0) rectangle (18,27);
+ \fill[learn!29] (19.8,0) rectangle (26.1,27);
+ \foreach \x in {0,3,...,18}{\draw[blueop!62,line width=.4pt] (\x,0)--(\x,27);}
+ \foreach \x in {19.8,21.9,24,26.1}{\draw[learn,line width=.52pt] (\x,0)--(\x,27);}
+ \foreach \y in {0,3,...,27}{\draw[blueop!62,line width=.4pt] (0,\y)--(18,\y);
+  \draw[learn!55,line width=.4pt] (19.8,\y)--(26.1,\y);}
+ \draw[ink,line width=.78pt] (-.5,27.75)--(-1.7,27.75)--(-1.7,-.75)--(-.5,-.75)
+  (26.6,27.75)--(27.8,27.75)--(27.8,-.75)--(26.6,-.75);
+ \node[label,text=blueop] at (9,-4.7) {$P$};
+ \node[label,text=learn] at (22.9,-4.7) {$Z$};
+\end{scope}
+\node[label,font=\stxt] at (141.5,51.6) {$S=[P, Z]$};
+\draw[ink!45,line width=.45pt] (0,43.4)--(164,43.4);
+\node[leftlabel,font=\panel] at (0,39.2) {(d) Two-level correction};
+\node[leftlabel,font=\stxt] at (.5,26.7) {learned $z$};
+\node[leftlabel,font=\stxt] at (.5,18.7) {zero $z$};
+\draw[wires] (15.6,26.7)--(19.3,26.7)--(23.2,22.6);
+\draw[wires] (13.8,18.7)--(19.3,18.7)--(23.2,22.6);
+\draw[arr] (23.2,22.6)--(33.35,22.6);
+\node[draw=tealop,fill=tealop!9,inner sep=1.7mm] (pre) at (37,22.6) {$J^3$};
+\draw[arr] (pre.east)--(55.4,22.6);
+\fill[ink] (56.2,22.6) circle (.75);
+\node[label,font=\stxt] at (55.8,28.7) {$d=f_0-Kz$};
+\draw[arr] (56.2,22.6)--(74.5,8.8) node[midway,above right=-.3mm,font=\stxt] {$S^{\mathsf T}$};
+\node[draw=blueop,fill=blueop!9,inner sep=1.6mm,font=\stxt] (coarse) at (82.5,5.4) {$(S^{\mathsf T}KS)c=S^{\mathsf T}d$};
+\draw[arr] (93.6,8.8)--(112.0,22.6) node[midway,above left=-.2mm,font=\stxt] {$S$};
+\fill[ink] (112.7,22.6) circle (.75);
+\node[label,font=\stxt] at (112.2,28.7) {$P_b(z+Sc)$};
+\draw[arr] (112.7,22.6)--(127.35,22.6);
+\node[draw=tealop,fill=tealop!9,inner sep=1.7mm] (post) at (131,22.6) {$J^3$};
+\draw[arr] (post.east)--(145.5,22.6);
+\node[anchor=west,inner sep=.5mm] at (146,22.6) {$P_bz$};
+\node[label,font=\stxt] at (37,15.2) {pre-smooth};
+\node[label,font=\stxt] at (131,15.2) {post-smooth};
+
+\end{tikzpicture}
+\end{document}

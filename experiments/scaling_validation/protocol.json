@@ -1,0 +1,164 @@
+{
+  "started_utc": "2026-12-02T12:38:02Z",
+  "dataset": "experiments/data/test_id.npz",
+  "dataset_sha256": "d4e7f8a55bec9fd659517e3f3a64b1c2955d397a39716eda139a1a5824b611cd",
+  "source_sha256": "c118f71a212fd2b968863a6d28cb47758e93140cf6d85af6dad24e1b071815fd",
+  "core_sha256": "345c8c33c5e9d70ee67cb844ee95725b505cbaf3e67eec53fb0074955ac5dab3",
+  "inference_source_sha256": "b1c95d0ee5f1f5dee739385b10662de5b23e281e0afed3e9eea1caf6e329747f",
+  "model_sha256": {
+    "models\\raw_seed11\\model.pth": "4df203980a299d5c544b4bd4b130a773e93acd7d95a625026623ba8ed76699cb",
+    "models\\raw_seed23\\model.pth": "e567c365b7f8a14cfa7cdcd94360d205330f03c8959dba8f484dc4bd98278ea4",
+    "models\\raw_seed47\\model.pth": "875b06014f8088162de64721138031a2db0ee3e86a36c4b8b71fe93ca60dd5cf",
+    "models\\normalized_seed11\\model.pth": "a34b0ad9688059b22c0c2bb078dc84bbdecb5c4e1ac825be38aa4d26d6189829",
+    "models\\normalized_seed23\\model.pth": "48da368f0b2702234abff4262b6e4e78cabc918044505bd3691ee182b843ce9e",
+    "models\\normalized_seed47\\model.pth": "cd66022fc9516fbcbc75a2e290535a99e655b9c1ee0c994782bf3cf5756a4942",
+    "models\\centered_seed11\\model.pth": "cef7f1cb7ff6d9a0c2ce1bf3d78cbac5cc3ef76cb05b4e746f74eaab7b49579a",
+    "models\\centered_seed23\\model.pth": "e906552d80d485fc4e7c796b01c7bc9ef35ebd919ebb864ab08f037a4d6ca2cd",
+    "models\\centered_seed47\\model.pth": "9066d4b0e8a6fc244ef822188c6df808f9ef2025921520d1bcbe0306f66425e9",
+    "models\\factored_seed11\\model.pth": "754e4f5da2aae5ff53e95e501b4493dfa03fc4b5bc211153d60826fda2d50c51",
+    "models\\factored_seed23\\model.pth": "dcd948ad1e552247ca08fc77a5a5c3af542a4c4fd8a93e81d33e3f55975a79f3",
+    "models\\factored_seed47\\model.pth": "94c897044ad94dcb9fbb13e6b4672f9c9d1a40a04d09790e4d336f00bc51cf11",
+    "models\\factored_energy_seed11\\model.pth": "bf2d9cd8c627ca0ef45aba6af798d73e7b8f6a5ce95c4560600a06d9776b18ae",
+    "models\\factored_energy_seed23\\model.pth": "b1ae94943110a2deaa156d6a9a72d6290d3cdf89c083534a5ce6f29ece72336a",
+    "models\\factored_energy_seed47\\model.pth": "76cf37ae1f268e8c8d5603d163aaeefc0e952ee1b0ff167c2121b70ab28a17bf"
+  },
+  "variants": [
+    "raw",
+    "normalized",
+    "centered",
+    "factored",
+    "factored_energy"
+  ],
+  "model_seeds": [
+    11,
+    23,
+    47
+  ],
+  "case_selection": "first prescribed ordinary test cases in stored order",
+  "base_case_count": 16,
+  "parameter_seeds": [
+    1000000001,
+    1000138192,
+    1000276383,
+    1000414574,
+    1000552765,
+    1000690956,
+    1000829147,
+    1000967338,
+    1001105529,
+    1001243720,
+    1001381911,
+    1001520102,
+    1001658293,
+    1001796484,
+    1001934675,
+    1002072866
+  ],
+  "transforms": [
+    {
+      "name": "Unscaled",
+      "kind": "baseline",
+      "source_factor": 1.0,
+      "coefficient_factor": 1.0,
+      "temperature_factor": 1.0
+    },
+    {
+      "name": "Source multiplied by 0.01",
+      "kind": "source",
+      "source_factor": 0.01,
+      "coefficient_factor": 1.0,
+      "temperature_factor": 0.01
+    },
+    {
+      "name": "Source multiplied by 0.1",
+      "kind": "source",
+      "source_factor": 0.1,
+      "coefficient_factor": 1.0,
+      "temperature_factor": 0.1
+    },
+    {
+      "name": "Source multiplied by 10",
+      "kind": "source",
+      "source_factor": 10.0,
+      "coefficient_factor": 1.0,
+      "temperature_factor": 10.0
+    },
+    {
+      "name": "Source multiplied by 100",
+      "kind": "source",
+      "source_factor": 100.0,
+      "coefficient_factor": 1.0,
+      "temperature_factor": 100.0
+    },
+    {
+      "name": "Conductivity and cooling multiplied by 0.01",
+      "kind": "coefficient",
+      "source_factor": 1.0,
+      "coefficient_factor": 0.01,
+      "temperature_factor": 100.0
+    },
+    {
+      "name": "Conductivity and cooling multiplied by 0.1",
+      "kind": "coefficient",
+      "source_factor": 1.0,
+      "coefficient_factor": 0.1,
+      "temperature_factor": 10.0
+    },
+    {
+      "name": "Conductivity and cooling multiplied by 10",
+      "kind": "coefficient",
+      "source_factor": 1.0,
+      "coefficient_factor": 10.0,
+      "temperature_factor": 0.1
+    },
+    {
+      "name": "Conductivity and cooling multiplied by 100",
+      "kind": "coefficient",
+      "source_factor": 1.0,
+      "coefficient_factor": 100.0,
+      "temperature_factor": 0.01
+    },
+    {
+      "name": "Source multiplied by 0.1; coefficients multiplied by 10",
+      "kind": "mixed",
+      "source_factor": 0.1,
+      "coefficient_factor": 10.0,
+      "temperature_factor": 0.01
+    },
+    {
+      "name": "Source multiplied by 10; coefficients multiplied by 0.1",
+      "kind": "mixed",
+      "source_factor": 10.0,
+      "coefficient_factor": 0.1,
+      "temperature_factor": 100.0
+    }
+  ],
+  "pairing": "Every transformation reuses the same base configurations; transformed rows are not independent test cases",
+  "selection": "Scale factors are excluded from checkpoint, representation, and policy selection",
+  "physical_identity": "K'=tK, f'=sf, u'=(s/t)u, mu'=(s/t)mu, w'=(s/t)w",
+  "input_condition": "positive conductivity and cooling; nonnegative source with positive integral",
+  "precision": "CPU FP32 network/input map and existing decoder; FP64 physical Q/H and Q/k0 reconstruction, final balance, references, and metrics",
+  "balance": "Every model receives the same exact beta-weighted constant restoration, using only input fields",
+  "numerical_postprocessing": "No Jacobi, Galerkin, or residual correction",
+  "equivariance_definitions": {
+    "mass": "M-norm of uhat(sq,tk,tbeta)-(s/t)uhat(q,k,beta), divided by M-norm of the scaled baseline prediction",
+    "mean_free": "M-norm after subtracting the M-weighted mean, divided by the same norm of the scaled baseline prediction",
+    "diffusion": "Diffusion norm of the fluctuation equivariance defect divided by diffusion norm of the scaled baseline prediction",
+    "zero_denominator": "Undefined relative metrics are null, not assigned an artificial finite value"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.4",
+  "device": "cpu",
+  "torch_threads": 2,
+  "torch_interop_threads": 1,
+  "inference_batch": 16,
+  "FEM_verification_case_count": 2,
+  "completed": true,
+  "completed_utc": "2026-12-02T12:38:11Z",
+  "output_records": 3520,
+  "FEM_checks_passed": true,
+  "fem_verification_records": 22,
+  "field_arrays_saved": false
+}

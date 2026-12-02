@@ -1,0 +1,160 @@
+{
+  "name": "FEM07_weak_cooling",
+  "caption": "Weak-cooling case at index zero (seed 1300000001). The upper row displays the bounded spatial response after subtracting the same input-determined temperature level. The lower row uses a common signed-error scale. These fields isolate spatial error from the large temperature level produced by weak cooling.",
+  "png": "FEM07_weak_cooling.png",
+  "pdf": "FEM07_weak_cooling.pdf",
+  "png_pixels": [
+    3600,
+    2587
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "reference:fluctuation",
+      "label": "Reference",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "Reference",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.05468334125162899,
+        0.05468334125162899
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.029993626529460207,
+      "raw_max": 0.0487313739772053,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "Legacy_FE-CoNO:fluctuation",
+      "label": "FE-CoNO + balance",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.05468334125162899,
+        0.05468334125162899
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.05468334125162899,
+      "raw_max": 0.044474786850991155,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "factored_energy:fluctuation",
+      "label": "Energy-trained FNO",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "Energy-trained FNO",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.05468334125162899,
+        0.05468334125162899
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.0282805341025254,
+      "raw_max": 0.04770987083698186,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "Legacy_FE-CoNO:error",
+      "label": "FE-CoNO + balance",
+      "color_label": "Temperature error",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.029367988855933603,
+        0.029367988855933603
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.029367988855933603,
+      "raw_max": 0.00931055759316117,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_d.png"
+    },
+    {
+      "panel": "e",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "factored_energy:error",
+      "label": "Energy-trained FNO",
+      "color_label": "Temperature error",
+      "display_label": "Energy-trained FNO",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.029367988855933603,
+        0.029367988855933603
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.002427978176033338,
+      "raw_max": 0.002851771801454385,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_e.png"
+    },
+    {
+      "panel": "f",
+      "case": "test_weak_first_case.npz",
+      "case_index": 0,
+      "seed": 1300000001,
+      "field": "factored_energy_cycle12x2:error",
+      "label": "Energy FNO + two G12 cycles",
+      "color_label": "Temperature error",
+      "display_label": "Energy FNO + G12\n(two cycles)",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.029367988855933603,
+        0.029367988855933603
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -5.897290700090756e-05,
+      "raw_max": 9.930383189476273e-05,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM07_weak_cooling_f.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "fc26cafee43897f0c4761793ecf7a96a7b129081df26c2884d11496ae7240c67",
+  "pdf_sha256": "e5402ca942619d43e1044497dda1b0cb1cffabca5bd79e61266e073d93a3e510"
+}

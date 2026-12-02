@@ -1,0 +1,160 @@
+{
+  "name": "FEM03_material_flux",
+  "caption": "Heat-flux comparison for the material-shift case at index zero (seed 1100000001). The upper row uses a common flux-magnitude scale and a common arrow-length factor. The lower row shows the within-cell root-mean-square flux error for the indicated predictions. A two-by-two Gauss rule evaluates the Q1 flux error exactly within each cell. No averaging across conductivity interfaces is applied.",
+  "png": "FEM03_material_flux.png",
+  "pdf": "FEM03_material_flux.pdf",
+  "png_pixels": [
+    3600,
+    2587
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "reference:flux",
+      "label": "Reference",
+      "color_label": "Flux magnitude $|\\bar{\\mathbf{j}}|$",
+      "display_label": "Reference",
+      "field_role": "flux",
+      "association": "cell",
+      "group": "flux",
+      "range": [
+        0.0,
+        0.19680190184341478
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.0008423608283510073,
+      "raw_max": 0.10212457577693647,
+      "zero_count": 0,
+      "vector_scale": 0.19680190184341478,
+      "native_image": "native_panels/FEM03_material_flux_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "Legacy_FE-CoNO:flux",
+      "label": "FE-CoNO + balance",
+      "color_label": "Flux magnitude $|\\bar{\\mathbf{j}}|$",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "flux",
+      "association": "cell",
+      "group": "flux",
+      "range": [
+        0.0,
+        0.19680190184341478
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.0007105055710997778,
+      "raw_max": 0.19680190184341478,
+      "zero_count": 0,
+      "vector_scale": 0.19680190184341478,
+      "native_image": "native_panels/FEM03_material_flux_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy:flux",
+      "label": "Energy-trained FNO",
+      "color_label": "Flux magnitude $|\\bar{\\mathbf{j}}|$",
+      "display_label": "Energy-trained FNO",
+      "field_role": "flux",
+      "association": "cell",
+      "group": "flux",
+      "range": [
+        0.0,
+        0.19680190184341478
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.0002052605952638711,
+      "raw_max": 0.11482497409133342,
+      "zero_count": 0,
+      "vector_scale": 0.19680190184341478,
+      "native_image": "native_panels/FEM03_material_flux_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "Legacy_FE-CoNO:flux_error",
+      "label": "FE-CoNO + balance",
+      "color_label": "Flux error (cell RMS)",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "flux_error",
+      "association": "cell",
+      "group": "flux_error",
+      "range": [
+        0.0,
+        0.10434928494492395
+      ],
+      "colormap": "magma",
+      "logarithmic": false,
+      "raw_min": 0.00019559270642517275,
+      "raw_max": 0.10434928494492395,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM03_material_flux_d.png"
+    },
+    {
+      "panel": "e",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy:flux_error",
+      "label": "Energy-trained FNO",
+      "color_label": "Flux error (cell RMS)",
+      "display_label": "Energy-trained FNO",
+      "field_role": "flux_error",
+      "association": "cell",
+      "group": "flux_error",
+      "range": [
+        0.0,
+        0.10434928494492395
+      ],
+      "colormap": "magma",
+      "logarithmic": false,
+      "raw_min": 0.0001114553023692566,
+      "raw_max": 0.03703388295090135,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM03_material_flux_e.png"
+    },
+    {
+      "panel": "f",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy_cycle12x2:flux_error",
+      "label": "Energy FNO + two G12 cycles",
+      "color_label": "Flux error (cell RMS)",
+      "display_label": "Energy FNO + G12\n(two cycles)",
+      "field_role": "flux_error",
+      "association": "cell",
+      "group": "flux_error",
+      "range": [
+        0.0,
+        0.10434928494492395
+      ],
+      "colormap": "magma",
+      "logarithmic": false,
+      "raw_min": 9.24884937065664e-06,
+      "raw_max": 0.004158718609078531,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM03_material_flux_f.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "78ab03a4dececed2e622ed2bd46838ecf95f8277921b752d2287bc0f1e6d81e2",
+  "pdf_sha256": "f027c8f6c32af02087b8eb1dca6e306c3ec926849ee543bf73a10183c896b54b"
+}

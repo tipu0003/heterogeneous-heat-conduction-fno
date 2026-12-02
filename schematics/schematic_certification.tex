@@ -1,0 +1,72 @@
+\documentclass[tikz,border=1.4mm]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usetikzlibrary{arrows.meta,calc,patterns,shapes.geometric,positioning}
+\definecolor{ink}{HTML}{1E2B3A}
+\definecolor{steel}{HTML}{587082}
+\definecolor{violet}{HTML}{593694}
+\definecolor{blueop}{HTML}{2865AA}
+\definecolor{learn}{HTML}{B94724}
+\definecolor{tealop}{HTML}{007B70}
+\definecolor{gold}{HTML}{DC9C18}
+\definecolor{paperblue}{HTML}{EFF6F9}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\txt}{\fontsize{9.0}{10.5}\selectfont}
+\newcommand{\stxt}{\fontsize{8.1}{9.4}\selectfont}
+\newcommand{\panel}{\bfseries\fontsize{9.8}{11.3}\selectfont}
+\tikzset{
+  arr/.style={-{Latex[length=2.0mm,width=1.35mm]},draw=ink,line width=.70pt},
+  wires/.style={draw=ink,line width=.70pt},
+  axis/.style={-{Latex[length=1.4mm,width=1.0mm]},draw=ink,line width=.53pt},
+  guide/.style={draw=steel,line width=.40pt,densely dashed},
+  label/.style={inner sep=0pt,align=center},
+  leftlabel/.style={inner sep=0pt,anchor=west,align=left}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\txt,text=ink,line cap=round,line join=round]
+
+\path[use as bounding box] (0,-7) rectangle (164,96);
+\node[leftlabel,font=\panel] at (0,92.8) {(a) Bounds from the assembled operator};
+\node[draw=violet,fill=violet!8,inner sep=1.6mm] (res) at (13,73.5) {$r=Kz-f_0$};
+\coordinate (fork) at (32,73.5);
+\draw[wires] (res.east)--(fork);
+\fill[ink] (fork) circle (.6);
+\node[draw=blueop,fill=blueop!7,inner sep=1.6mm] (all) at (63,81.3) {$r^{\mathsf T}K_{\rm lo}^{-1}r$};
+\node[draw=blueop,fill=blueop!7,inner sep=1.6mm] (split) at (63,64.3) {$Ht^2+U_0$};
+\draw[arr] (fork)|-(all.west) node[pos=.78,above=.6mm,font=\stxt] {full};
+\draw[arr] (fork)|-(split.west) node[pos=.75,below=.5mm,font=\stxt] {split};
+\node[draw=tealop,circle,fill=tealop!10,inner sep=1.2mm,font=\stxt] (min) at (94,73.5) {$\min$};
+\draw[arr] (all.east)-|(min.north);
+\draw[arr] (split.east)-|(min.south);
+\node[draw=tealop,fill=tealop!6,inner sep=1.7mm] (rho) at (139.5,73.5) {$\displaystyle \rho=\frac{\eta_+}{\sqrt{L(z)+\eta_+^2}}$};
+\draw[arr] (min.east)--(rho.west) node[midway,above=1mm,font=\stxt] {$\eta_+^2$};
+\node[label,font=\stxt] at (139.5,63.1) {$L(z)>0$};
+\node[leftlabel,font=\stxt] at (0,54.4) {$r=tb+r_0,\quad \one^{\mathsf T}r_0=0$};
+\node[leftlabel,font=\stxt] at (89,54.4) {$L(z)=2f_0^{\mathsf T}z-z^{\mathsf T}Kz$};
+\draw[ink!45,line width=.45pt] (0,50.1)--(164,50.1);
+\node[leftlabel,font=\panel] at (0,45.4) {(b) Adaptive correction};
+\node[label,font=\stxt] at (12,33) {Initial $z_0$};
+\node[label,font=\stxt] at (12,26.9) {$i=0$};
+\node[draw=blueop,fill=blueop!9,inner sep=1.6mm,font=\stxt,align=center] (test) at (51,29.8) {Evaluate bound\\$\rho_i$ at $z_i$};
+\node[diamond,aspect=3.35,draw=violet,fill=violet!8,inner sep=1.1mm,font=\stxt] (qual) at (94,29.8) {$\rho_i\leq0.02$?};
+\node[draw=tealop,fill=tealop!15,rounded corners=2.1mm,inner sep=1.7mm,align=center,font=\stxt] (accept) at (145.5,29.8) {Accept $z_i$\\$u=\mu\one+z_i$};
+\draw[arr] (23,29.8)--(test.west);
+\draw[arr] (test.east)--(qual.west);
+\draw[arr,tealop] (qual.east)--(accept.west) node[midway,above=.7mm,font=\stxt,text=tealop] {yes};
+\coordinate (fail) at (94,14);
+\draw[wires] (qual.south)--(fail) node[midway,right=.8mm,font=\stxt] {no or unresolved};
+\fill[ink] (fail) circle (.55);
+\node[draw=learn,fill=learn!7,align=center,font=\stxt,inner sep=1.55mm] (stage) at (51,9.6) {Next candidate $z_{i+1}$\\$i\leftarrow i+1$};
+\draw[arr] (fail)--(94,9.6)--(stage.east) node[midway,above=.7mm,font=\stxt] {$i<4$};
+\draw[arr] (stage.north)--(test.south);
+\node[draw=steel,fill=steel!6,align=center,font=\stxt,inner sep=1.5mm] (unresolved) at (145.5,9.6) {Unresolved};
+\draw[arr] (fail)--(109,14)--(109,9.6)--(unresolved.west) node[midway,above=.7mm,font=\stxt] {$i=4$};
+
+\draw[ink!45,line width=.45pt] (0,1.0)--(164,1.0);
+\node[leftlabel,font=\stxt] at (0,-4.0) {$i=0$ initial field};
+\node[leftlabel,font=\stxt] at (39,-4.0) {$i=1,2$ enriched cycles};
+\node[leftlabel,font=\stxt] at (94,-4.0) {$i=3$ AMG--PCG};
+\node[leftlabel,font=\stxt] at (139,-4.0) {$i=4$ direct};
+
+\end{tikzpicture}
+\end{document}

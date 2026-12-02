@@ -1,0 +1,160 @@
+{
+  "name": "FEM05_spatial_cooling",
+  "caption": "Spatially varying cooling case at index zero (seed 1500000001). The first row shows the cell cooling coefficient, reference net volumetric heating $q-\\beta\\bar{u}_e$, and the reference temperature relative to the cooling-weighted level. Here $\\bar{u}_e$ is the Q1 cell-average temperature. The second row compares signed temperature errors on one common scale, including the conventional G24 solution. The net-heating field is a physical source-minus-cooling quantity, not an assembled nodal residual.",
+  "png": "FEM05_spatial_cooling.png",
+  "pdf": "FEM05_spatial_cooling.pdf",
+  "png_pixels": [
+    3600,
+    2587
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "cooling",
+      "label": "Spatial cooling coefficient",
+      "color_label": "Cooling $\\beta$",
+      "display_label": "Spatial cooling\ncoefficient",
+      "field_role": "physical_field",
+      "association": "cell",
+      "group": "beta",
+      "range": [
+        0.3318133517259737,
+        3.651467328390948
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.3318133517259737,
+      "raw_max": 3.651467328390948,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "reference_net_volumetric_heating",
+      "label": "Net volumetric heating",
+      "color_label": "$q-\\beta\\bar{u}_e$",
+      "display_label": "Net volumetric\nheating",
+      "field_role": "physical_field",
+      "association": "cell",
+      "group": "net",
+      "range": [
+        -4.62440832045277,
+        4.62440832045277
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -1.4435975133323626,
+      "raw_max": 4.62440832045277,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "reference:fluctuation",
+      "label": "Reference fluctuation",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "Reference fluctuation",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.10840622822055776,
+        0.10840622822055776
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.08868497302222636,
+      "raw_max": 0.10840622822055776,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "factored_energy:error",
+      "label": "Energy-trained FNO",
+      "color_label": "Temperature error",
+      "display_label": "Energy-trained FNO",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.009717064038201245,
+        0.009717064038201245
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.00772081660840708,
+      "raw_max": 0.009717064038201245,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_d.png"
+    },
+    {
+      "panel": "e",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "factored_energy_cycle12x2:error",
+      "label": "Energy FNO + two G12 cycles",
+      "color_label": "Temperature error",
+      "display_label": "Energy FNO + G12\n(two cycles)",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.009717064038201245,
+        0.009717064038201245
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.00016372568826716893,
+      "raw_max": 0.00019719902883699736,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_e.png"
+    },
+    {
+      "panel": "f",
+      "case": "test_spatial_first_case.npz",
+      "case_index": 0,
+      "seed": 1500000001,
+      "field": "G24:error",
+      "label": "Galerkin G24",
+      "color_label": "Temperature error",
+      "display_label": "Galerkin G24",
+      "field_role": "error",
+      "association": "point",
+      "group": "error",
+      "range": [
+        -0.009717064038201245,
+        0.009717064038201245
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.000956540582791196,
+      "raw_max": 0.0008489116806104924,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM05_spatial_cooling_f.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "997b3139720a2dab185c316b603920c040deccaa53292f1aedacd1d9932dc32e",
+  "pdf_sha256": "195caa26776c2183c089cb82484e72f024e7fae199905b5d900eb8cc4d9d3b72"
+}

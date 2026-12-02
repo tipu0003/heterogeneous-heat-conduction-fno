@@ -1,0 +1,112 @@
+{
+  "name": "FEM01_domain_reference",
+  "caption": "In-distribution case at index zero (parameter seed 1000000001). Conductivity and source retain the original cell values. The mesh shows the Q1 elements. Temperature contours evaluate the bilinear finite-element interpolant. Flux colors show the magnitude of the element-average conductive flux; arrows show its direction and scaled magnitude. All coordinates and physical fields are nondimensional.",
+  "png": "FEM01_domain_reference.png",
+  "pdf": "FEM01_domain_reference.pdf",
+  "png_pixels": [
+    3600,
+    3763
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "conductivity",
+      "label": "Conductivity and Q1 mesh",
+      "color_label": "Conductivity $k$",
+      "display_label": "Conductivity and Q1 mesh",
+      "field_role": "physical_field",
+      "association": "cell",
+      "group": "k",
+      "range": [
+        0.5580764174337856,
+        1.84795928778818
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.5580764174337856,
+      "raw_max": 1.84795928778818,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM01_domain_reference_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "source",
+      "label": "Distributed heat source",
+      "color_label": "Source $q$",
+      "display_label": "Distributed heat source",
+      "field_role": "physical_field",
+      "association": "cell",
+      "group": "q",
+      "range": [
+        0.0,
+        3.770417145044298
+      ],
+      "colormap": "magma",
+      "logarithmic": false,
+      "raw_min": 1.2344899476421464e-05,
+      "raw_max": 3.770417145044298,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM01_domain_reference_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "reference:temperature",
+      "label": "Reference temperature",
+      "color_label": "Temperature $u$",
+      "display_label": "Reference temperature",
+      "field_role": "temperature",
+      "association": "point",
+      "group": "temperature",
+      "range": [
+        0.6504222409905335,
+        0.7143693665451537
+      ],
+      "colormap": "inferno",
+      "logarithmic": false,
+      "raw_min": 0.6504222409905335,
+      "raw_max": 0.7143693665451537,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM01_domain_reference_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "reference:flux",
+      "label": "Reference heat flux",
+      "color_label": "Flux magnitude $|\\bar{\\mathbf{j}}|$",
+      "display_label": "Reference heat flux",
+      "field_role": "flux",
+      "association": "cell",
+      "group": "flux",
+      "range": [
+        0.0,
+        0.24996902086409797
+      ],
+      "colormap": "viridis",
+      "logarithmic": false,
+      "raw_min": 0.00548592998220215,
+      "raw_max": 0.24996902086409797,
+      "zero_count": 0,
+      "vector_scale": 0.24996902086409797,
+      "native_image": "native_panels/FEM01_domain_reference_d.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "303c1ea69d52fa303ff6df7e4ddd473cc0c5dc3ee98c6bd5d26b60df8b53109b",
+  "pdf_sha256": "c9cb67e0d4df44961354fe9fe9cdbc56550331998d0f49d3469f4ffcd4f104df"
+}

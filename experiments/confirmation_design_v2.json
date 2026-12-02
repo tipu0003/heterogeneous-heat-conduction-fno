@@ -1,0 +1,69 @@
+{
+  "primary_representation": "factored_energy",
+  "architecture": "FNO width 30, four spectral blocks, 10 modes per direction",
+  "train_cases": 640,
+  "validation_cases": 96,
+  "model_seeds": [
+    11,
+    23,
+    47
+  ],
+  "epochs": 110,
+  "batch": 24,
+  "selection": "Minimum validation relative factored nodal L2 plus 0.3 relative diffusion error, within fixed 110-epoch budget",
+  "development_cases": 224,
+  "candidates_retained": [
+    "raw",
+    "normalized",
+    "centered",
+    "factored",
+    "factored_energy"
+  ],
+  "coarse_grid_candidates": [
+    6,
+    8,
+    12,
+    24
+  ],
+  "selected_correction": {
+    "coarse_nodes_per_axis": 12,
+    "pre_jacobi": 3,
+    "post_jacobi": 3,
+    "damping": 0.55,
+    "maximum_cycles": 2
+  },
+  "selective_error_target": 0.02,
+  "acceptance": "Computed upper bound on relative discrete fluctuation energy; no reference labels in decisions",
+  "fallback": "SA-AMG-preconditioned CG rtol 1e-10; sparse direct solve if certification still fails",
+  "baseline_policy": "Same correction budget from zero; normalized U-Net and DeepONet train on identical data/epochs; frozen archived FE-CoNO replay",
+  "confirmation": "Seven disjoint 256-case N48 regimes; N96 paired first64 ordinary and32 material inputs; N192 paired first16 ordinary inputs",
+  "primary_metrics": [
+    "mean-free mass error",
+    "heat-flux error",
+    "diffusion-energy error",
+    "weighted-mean-free total energy error"
+  ],
+  "statistics": "Case-paired bootstrap conditional on fitted ensembles; individual-seed results retained; mesh and scaling experiments treated as paired",
+  "version": 2,
+  "additional_confirmation_candidate": {
+    "method": "factored_energy_contrast_cycle12x2",
+    "threshold_ratio": 0.2,
+    "min_region_fraction": 0.02,
+    "max_regions": 8,
+    "polynomial_degree": 1,
+    "rank_tolerance": 1e-10,
+    "coarse_nodes_per_axis": 12,
+    "cycles": 2,
+    "pre_jacobi": 3,
+    "post_jacobi": 3,
+    "damping": 0.55,
+    "basis": "conductivity-only harmonic extensions of regional 1,x,y traces; no labels or source fields",
+    "matched_control": "Classical_contrast_cycle12x2, identical basis and cycles from zero",
+    "development_evidence": "32 barrier configurations and 8 material configurations; the degree-one trace was selected on development data."
+  },
+  "additional_pairwise_contrasts": [
+    "factored_energy_contrast_cycle12x2 versus Classical_contrast_cycle12x2",
+    "factored_energy_contrast_cycle12x2 versus factored_energy_cycle12x2"
+  ],
+  "field_examples": "Index zero in each prescribed test regime."
+}

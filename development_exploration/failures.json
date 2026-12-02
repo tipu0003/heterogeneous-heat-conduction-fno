@@ -1,0 +1,86 @@
+[
+  {
+    "start": "zero",
+    "cycles": 1,
+    "metric": "fluct",
+    "worse_cases": [],
+    "max_ratio": 0.5800153151154499
+  },
+  {
+    "start": "zero",
+    "cycles": 1,
+    "metric": "flux",
+    "worse_cases": [],
+    "max_ratio": 0.9485262724823422
+  },
+  {
+    "start": "zero",
+    "cycles": 1,
+    "metric": "spatial_energy",
+    "worse_cases": [],
+    "max_ratio": 0.7234146567894819
+  },
+  {
+    "start": "zero",
+    "cycles": 2,
+    "metric": "fluct",
+    "worse_cases": [],
+    "max_ratio": 0.3375343331804247
+  },
+  {
+    "start": "zero",
+    "cycles": 2,
+    "metric": "flux",
+    "worse_cases": [],
+    "max_ratio": 0.8861704057931887
+  },
+  {
+    "start": "zero",
+    "cycles": 2,
+    "metric": "spatial_energy",
+    "worse_cases": [],
+    "max_ratio": 0.5746104130009104
+  },
+  {
+    "start": "NN",
+    "cycles": 1,
+    "metric": "fluct",
+    "worse_cases": [],
+    "max_ratio": 0.7091447849490695
+  },
+  {
+    "start": "NN",
+    "cycles": 1,
+    "metric": "flux",
+    "worse_cases": [],
+    "max_ratio": 0.9436624330529828
+  },
+  {
+    "start": "NN",
+    "cycles": 1,
+    "metric": "spatial_energy",
+    "worse_cases": [],
+    "max_ratio": 0.7699679108149947
+  },
+  {
+    "start": "NN",
+    "cycles": 2,
+    "metric": "fluct",
+    "worse_cases": [],
+    "max_ratio": 0.6306468106954033
+  },
+  {
+    "start": "NN",
+    "cycles": 2,
+    "metric": "flux",
+    "worse_cases": [],
+    "max_ratio": 0.8620259001514701
+  },
+  {
+    "start": "NN",
+    "cycles": 2,
+    "metric": "spatial_energy",
+    "worse_cases": [],
+    "max_ratio": 0.6882738451373571
+  }
+]

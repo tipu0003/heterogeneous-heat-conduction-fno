@@ -1,0 +1,82 @@
+{
+  "stage": "fit",
+  "created_utc": "2026-12-02T11:30:09Z",
+  "specs": [
+    [
+      "train",
+      "id",
+      48,
+      640,
+      100001,
+      7919
+    ],
+    [
+      "val",
+      "id",
+      48,
+      96,
+      270001,
+      7919
+    ],
+    [
+      "dev_id",
+      "id",
+      48,
+      32,
+      600000001,
+      104729
+    ],
+    [
+      "dev_material",
+      "material",
+      48,
+      32,
+      620000001,
+      104729
+    ],
+    [
+      "dev_source",
+      "source",
+      48,
+      32,
+      640000001,
+      104729
+    ],
+    [
+      "dev_weak",
+      "weak",
+      48,
+      32,
+      660000001,
+      104729
+    ],
+    [
+      "dev_strong",
+      "strong",
+      48,
+      32,
+      680000001,
+      104729
+    ],
+    [
+      "dev_spatial",
+      "spatial",
+      48,
+      32,
+      700000001,
+      104729
+    ],
+    [
+      "dev_barrier",
+      "barrier",
+      48,
+      32,
+      720000001,
+      104729
+    ]
+  ],
+  "workers": 16,
+  "blas_threads": 1,
+  "source_sha256": "5648b49199f62796e9b57d1e3cf20f7b76659f3da916b06a3c956791d2cb5d1d",
+  "reference": "FP64 Q1 constrained fluctuation solve; analytical mean stored separately"
+}

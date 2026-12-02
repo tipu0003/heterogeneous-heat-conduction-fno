@@ -1,0 +1,28 @@
+{
+  "scope": "Exploratory development cases only; no confirmation cases",
+  "regimes": {
+    "barrier": 32,
+    "material": 8
+  },
+  "n": 48,
+  "threshold_ratio": 0.2,
+  "min_region_fraction": 0.02,
+  "degrees": [
+    0,
+    1
+  ],
+  "nc": 12,
+  "cycles": [
+    1,
+    2
+  ],
+  "J": 3,
+  "damp": 0.55,
+  "timing_repetitions": 3,
+  "timing_scope": "Local one-thread refinement; excludes NN inference, FEM assembly, and reference solve",
+  "source_sha256": "f5d63a7690e158b962c9c468c867ca26a5ee7578a142884fb9a4f368e4d2235b",
+  "predictions": {
+    "barrier": "f552e9ff61e3722b45be93e49958b7a5a1e391f3f4b482bebcb7899842c83c57",
+    "material": "c5a6d14c7d125fa6d7ff3d426530883b9e03b333af768b3a1102f832ac4f05f2"
+  }
+}

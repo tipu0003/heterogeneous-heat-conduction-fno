@@ -1,0 +1,37 @@
+[
+  {
+    "index": 0,
+    "projection_relative_difference": 1.8001157096439282e-13,
+    "gram_orthogonality": 4.063416270128073e-14,
+    "geometric_orthogonality": 2.1088733341907597e-14,
+    "energy_decreased": true
+  },
+  {
+    "index": 3,
+    "projection_relative_difference": 2.1207293688299291e-13,
+    "gram_orthogonality": 3.318900709814443e-12,
+    "geometric_orthogonality": 2.7589698104249494e-13,
+    "energy_decreased": true
+  },
+  {
+    "index": 9,
+    "projection_relative_difference": 8.424069655440277e-12,
+    "gram_orthogonality": 2.8520219519379e-10,
+    "geometric_orthogonality": 4.1282169291006576e-13,
+    "energy_decreased": true
+  },
+  {
+    "index": 17,
+    "projection_relative_difference": 9.069602340543145e-14,
+    "gram_orthogonality": 6.661338147750939e-15,
+    "geometric_orthogonality": 2.373252455237148e-14,
+    "energy_decreased": true
+  },
+  {
+    "index": 31,
+    "projection_relative_difference": 1.2129925079515755e-13,
+    "gram_orthogonality": 3.6193270602780103e-13,
+    "geometric_orthogonality": 3.277456780650972e-14,
+    "energy_decreased": true
+  }
+]

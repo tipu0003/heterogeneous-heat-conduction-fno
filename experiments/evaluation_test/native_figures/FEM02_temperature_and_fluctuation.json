@@ -1,0 +1,160 @@
+{
+  "name": "FEM02_temperature_and_fluctuation",
+  "caption": "Total temperature and the response relative to the cooling-weighted level for the fixed in-distribution case (seed 1000000001). Columns show the reference, FE-CoNO + balance, and Energy-trained FNO. Each row uses a common scale. The lower row subtracts the same input-determined level from every field; it does not remove a separate fitted offset from each prediction.",
+  "png": "FEM02_temperature_and_fluctuation.png",
+  "pdf": "FEM02_temperature_and_fluctuation.pdf",
+  "png_pixels": [
+    3600,
+    2587
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "reference:temperature",
+      "label": "Reference",
+      "color_label": "Temperature $u$",
+      "display_label": "Reference",
+      "field_role": "temperature",
+      "association": "point",
+      "group": "temperature",
+      "range": [
+        0.6499503042063672,
+        0.7150627838605554
+      ],
+      "colormap": "inferno",
+      "logarithmic": false,
+      "raw_min": 0.6504222409905335,
+      "raw_max": 0.7143693665451537,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "Legacy_FE-CoNO:temperature",
+      "label": "FE-CoNO + balance",
+      "color_label": "Temperature $u$",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "temperature",
+      "association": "point",
+      "group": "temperature",
+      "range": [
+        0.6499503042063672,
+        0.7150627838605554
+      ],
+      "colormap": "inferno",
+      "logarithmic": false,
+      "raw_min": 0.6500906744531166,
+      "raw_max": 0.714295307689048,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "factored_energy:temperature",
+      "label": "Energy-trained FNO",
+      "color_label": "Temperature $u$",
+      "display_label": "Energy-trained FNO",
+      "field_role": "temperature",
+      "association": "point",
+      "group": "temperature",
+      "range": [
+        0.6499503042063672,
+        0.7150627838605554
+      ],
+      "colormap": "inferno",
+      "logarithmic": false,
+      "raw_min": 0.6499503042063672,
+      "raw_max": 0.7150627838605554,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "reference:fluctuation",
+      "label": "Reference",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "Reference",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.03527313273140964,
+        0.03527313273140964
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.029367410138612323,
+      "raw_max": 0.03457971541600793,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_d.png"
+    },
+    {
+      "panel": "e",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "Legacy_FE-CoNO:fluctuation",
+      "label": "FE-CoNO + balance",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.03527313273140964,
+        0.03527313273140964
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.029698976676029165,
+      "raw_max": 0.03450565655990223,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_e.png"
+    },
+    {
+      "panel": "f",
+      "case": "test_id_first_case.npz",
+      "case_index": 0,
+      "seed": 1000000001,
+      "field": "factored_energy:fluctuation",
+      "label": "Energy-trained FNO",
+      "color_label": "Fluctuation $u-\\mu$",
+      "display_label": "Energy-trained FNO",
+      "field_role": "fluctuation",
+      "association": "point",
+      "group": "fluctuation",
+      "range": [
+        -0.03527313273140964,
+        0.03527313273140964
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.029839346922778565,
+      "raw_max": 0.03527313273140964,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM02_temperature_and_fluctuation_f.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "7ac88bcb40bc94be9532d3c5f63cd37a9ea33299fa789ef490227602a366de6c",
+  "pdf_sha256": "8813defaf18c0520a37a1dee24ebf8bb87c720c4c8e2514a0db03375eeac052c"
+}

@@ -1,0 +1,90 @@
+{
+  "stage": "confirm",
+  "created_utc": "2026-12-02T12:06:52Z",
+  "specs": [
+    [
+      "test_id",
+      "id",
+      48,
+      256,
+      1000000001,
+      138191
+    ],
+    [
+      "test_material",
+      "material",
+      48,
+      256,
+      1100000001,
+      138191
+    ],
+    [
+      "test_source",
+      "source",
+      48,
+      256,
+      1200000001,
+      138191
+    ],
+    [
+      "test_weak",
+      "weak",
+      48,
+      256,
+      1300000001,
+      138191
+    ],
+    [
+      "test_strong",
+      "strong",
+      48,
+      256,
+      1400000001,
+      138191
+    ],
+    [
+      "test_spatial",
+      "spatial",
+      48,
+      256,
+      1500000001,
+      138191
+    ],
+    [
+      "test_barrier",
+      "barrier",
+      48,
+      256,
+      1600000001,
+      138191
+    ],
+    [
+      "test_id96",
+      "id",
+      96,
+      64,
+      1000000001,
+      138191
+    ],
+    [
+      "test_material96",
+      "material",
+      96,
+      32,
+      1100000001,
+      138191
+    ],
+    [
+      "test_id192",
+      "id",
+      192,
+      16,
+      1000000001,
+      138191
+    ]
+  ],
+  "workers": 2,
+  "blas_threads": 1,
+  "source_sha256": "345c8c33c5e9d70ee67cb844ee95725b505cbaf3e67eec53fb0074955ac5dab3",
+  "reference": "FP64 Q1 constrained fluctuation solve; analytical mean stored separately"
+}

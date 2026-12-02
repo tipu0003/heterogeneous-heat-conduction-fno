@@ -1,0 +1,24 @@
+{
+  "purpose": "Additional matched architecture controls; primary FNO design remains frozen",
+  "timing": "Added after primary confirmation results were visible; no primary result or hyperparameter changes",
+  "architectures": [
+    "UNet",
+    "DeepONet"
+  ],
+  "variants": [
+    "normalized",
+    "factored_energy"
+  ],
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "train_cases": 640,
+  "validation_cases": 96,
+  "epochs": 110,
+  "batch": 24,
+  "loss": "Identical representation-specific objective as FNO",
+  "selection": "Minimum validation objective in fixed budget, no confirmation selection",
+  "evaluation": "Same confirmation cases; architecture results exploratory comparison, not independent validation of a postselected winner"
+}

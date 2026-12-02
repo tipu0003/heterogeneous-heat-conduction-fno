@@ -1,0 +1,214 @@
+{
+  "started_utc": "2026-12-02T12:57:34Z",
+  "environment_before": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "threads_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "pyamg": "5.4.1",
+    "threadpoolctl": "3.7.0",
+    "psutil": "7.2.2",
+    "physical_cpus": 20,
+    "system_cpu_percent": 1.8,
+    "available_memory_bytes": 50559844352,
+    "process_rss_bytes": 67248128,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+        "version": "0.3.34.106.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "source_sha256": "a64d327e211aeae66e94ae51369c484fe186389cf2c4b4fb76e3d8c2c47441b5",
+  "core_sha256": "345c8c33c5e9d70ee67cb844ee95725b505cbaf3e67eec53fb0074955ac5dab3",
+  "case_selection": "first min(requested_count, available_count) cases, in stored order",
+  "datasets": [
+    "test_id",
+    "test_material",
+    "test_id96",
+    "test_material96",
+    "test_id192"
+  ],
+  "requested_cases_per_dataset": 12,
+  "timing_repeats": 3,
+  "fixed_residual_rtols": [
+    0.001,
+    1e-05,
+    1e-08
+  ],
+  "maxiter": 8000,
+  "pyamg_available": true,
+  "stopping": "CG uses only the shifted linear-system residual; true errors are computed after each timed solve",
+  "target_errors": "1e-2 and 1e-3 mean-free L2 and diffusion errors are post hoc qualification, not stopping criteria",
+  "mean_treatment": "input-determined mu=sum(f)/sum(B1); solve K w=f-mu B1; beta-weighted constant projection after solution",
+  "assembly_scope": "thermal_core.assemble returns K,f,A,B,M; timing includes the shared diagnostic matrix bundle",
+  "cold_operator": "fresh coefficient-dependent factorization/preconditioner for every timing observation; fixed mesh topology and interpolation cached",
+  "repeated_load": "fixed k and beta with distinct prescribed ordinary-regime source fields; setup reused",
+  "memory_scope": "retained sparse array bytes and RSS snapshots; neither is a measured peak allocation; AMG counts hierarchy A/P/R arrays and excludes hidden coarse-factor or smoother workspaces",
+  "reference_cost": "precomputed labels and all error diagnostics excluded from solve timings",
+  "input_io": "NPZ decompression and disk I/O excluded; not a disk-to-answer throughput measurement",
+  "warm_keys": [],
+  "prediction_space": "fluctuation",
+  "warm_time_rule": "end_to_end_seconds is null unless measured predictor time is supplied",
+  "inputs": {
+    "test_id": {
+      "dataset_sha256": "d4e7f8a55bec9fd659517e3f3a64b1c2955d397a39716eda139a1a5824b611cd",
+      "prediction_sha256": null,
+      "case_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ]
+    },
+    "test_material": {
+      "dataset_sha256": "eab4bfdc4e82c7e7abb29ddde51856e88361835c1c5b59ff7116c6277664ea27",
+      "prediction_sha256": null,
+      "case_seeds": [
+        1100000001,
+        1100138192,
+        1100276383,
+        1100414574,
+        1100552765,
+        1100690956,
+        1100829147,
+        1100967338,
+        1101105529,
+        1101243720,
+        1101381911,
+        1101520102
+      ]
+    },
+    "test_id96": {
+      "dataset_sha256": "1edfb7a5522983eb7464288cff1293c0eef695345e80624d1c4d901fc7c61af0",
+      "prediction_sha256": null,
+      "case_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ]
+    },
+    "test_material96": {
+      "dataset_sha256": "86bf6c9389231a455c0fe16587e097232ead8f79f6f712c18327e9cf3c386304",
+      "prediction_sha256": null,
+      "case_seeds": [
+        1100000001,
+        1100138192,
+        1100276383,
+        1100414574,
+        1100552765,
+        1100690956,
+        1100829147,
+        1100967338,
+        1101105529,
+        1101243720,
+        1101381911,
+        1101520102
+      ]
+    },
+    "test_id192": {
+      "dataset_sha256": "00a6478579baf74cd4c1893483e47aa0da99d2f755005a982c5feee144112813",
+      "prediction_sha256": null,
+      "case_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ]
+    }
+  },
+  "completed_utc": "2026-12-02T12:59:09Z",
+  "environment_after": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "threads_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "pyamg": "5.4.1",
+    "threadpoolctl": "3.7.0",
+    "psutil": "7.2.2",
+    "physical_cpus": 20,
+    "system_cpu_percent": 8.0,
+    "available_memory_bytes": 50723442688,
+    "process_rss_bytes": 138055680,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+        "version": "0.3.34.106.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "completed": true,
+  "cold_observations": 1620,
+  "repeated_load_observations": 360
+}

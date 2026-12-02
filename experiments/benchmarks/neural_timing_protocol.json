@@ -1,0 +1,292 @@
+{
+  "started_utc": "2026-12-02T12:59:12Z",
+  "environment_before": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "threads_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "pyamg": "5.4.1",
+    "threadpoolctl": "3.7.0",
+    "psutil": "7.2.2",
+    "physical_cpus": 20,
+    "system_cpu_percent": 1.6,
+    "available_memory_bytes": 50218082304,
+    "process_rss_bytes": 612081664,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+        "version": "0.3.34.106.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": "libiomp5md.dll",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": "libiompstubs5md.dll",
+        "version": null
+      }
+    ]
+  },
+  "checkpoint_records": [
+    {
+      "seed": 11,
+      "path": "experiments/models/factored_energy_seed11/model.pth",
+      "sha256": "bf2d9cd8c627ca0ef45aba6af798d73e7b8f6a5ce95c4560600a06d9776b18ae",
+      "parameters": 1445949
+    },
+    {
+      "seed": 23,
+      "path": "experiments/models/factored_energy_seed23/model.pth",
+      "sha256": "b1ae94943110a2deaa156d6a9a72d6290d3cdf89c083534a5ce6f29ece72336a",
+      "parameters": 1445949
+    },
+    {
+      "seed": 47,
+      "path": "experiments/models/factored_energy_seed47/model.pth",
+      "sha256": "76cf37ae1f268e8c8d5603d163aaeefc0e952ee1b0ff167c2121b70ab28a17bf",
+      "parameters": 1445949
+    }
+  ],
+  "checkpoint_loading_seconds": 0.04735660000005737,
+  "torch": "2.11.0+cu128",
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "device": "cpu",
+  "network_precision": "FP32",
+  "physical_reconstruction_and_solver_precision": "FP64",
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "methods": [
+    "factored_energy",
+    "factored_energy_cycle12x2",
+    "factored_energy_contrast_cycle12x2",
+    "Classical_cycle12x2",
+    "Classical_contrast_cycle12x2"
+  ],
+  "requested_cases_per_dataset": 12,
+  "timing_repeats": 3,
+  "timing_repetition_scope": "Three cold-query repetitions by default; each distinct-source sequence is measured once, matching the classical reuse study",
+  "datasets": [
+    "test_id",
+    "test_material",
+    "test_id96",
+    "test_material96",
+    "test_id192"
+  ],
+  "case_selection": "First min(12, available) prescribed cases; no accuracy-based selection",
+  "cold_operator_scope": "Materialized input arrays to assembled operator and final predicted field; all feature, network, balance, mode, setup, and correction work included",
+  "uncorrected_scope": "factored_energy total also includes the requested FEM operator bundle; prediction_only_seconds separately exposes intrinsic learned prediction cost",
+  "resident_assets": "Model weights and grid-only topology/prolongation cached; coefficient-dependent operators/spaces rebuilt for each cold query",
+  "warmup": "One untimed ensemble prediction per mesh size primes CPU kernels; no fitting or label-based adaptation",
+  "I_O": "Input-file loading and checkpoint loading excluded from per-query timing; checkpoint loading recorded separately",
+  "error_assessment": "Reference error evaluation occurs after the timer stops",
+  "repeated_source_scope": "Fixed k/beta operator and coarse space reused; full source feature construction and all three forward passes repeated for each distinct source",
+  "classical_control": "Identical space, smoothing, damping, and two-cycle budget with a zero initial fluctuation",
+  "policy": {
+    "nc": 12,
+    "J": 3,
+    "damp": 0.55,
+    "cycles": 2,
+    "polynomial_degree": 1,
+    "threshold_ratio": 0.2,
+    "min_region_fraction": 0.02,
+    "max_regions": 8,
+    "rank_tolerance": 1e-10
+  },
+  "source_hashes": {
+    "neural_timing.py": "9c47915c51f0c13a937c3cdeac9fa2d63e9ff6501e7d6263534d46818cab4b3c",
+    "learn_thermal.py": "b1c95d0ee5f1f5dee739385b10662de5b23e281e0afed3e9eea1caf6e329747f",
+    "thermal_core.py": "345c8c33c5e9d70ee67cb844ee95725b505cbaf3e67eec53fb0074955ac5dab3",
+    "contrast_modes.py": "f5d63a7690e158b962c9c468c867ca26a5ee7578a142884fb9a4f368e4d2235b",
+    "scaling_validation.py": "c118f71a212fd2b968863a6d28cb47758e93140cf6d85af6dad24e1b071815fd",
+    "classical_benchmarks.py": "a64d327e211aeae66e94ae51369c484fe186389cf2c4b4fb76e3d8c2c47441b5"
+  },
+  "inputs": {
+    "test_id": {
+      "sha256": "d4e7f8a55bec9fd659517e3f3a64b1c2955d397a39716eda139a1a5824b611cd",
+      "parameter_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ],
+      "N": 48
+    },
+    "test_material": {
+      "sha256": "eab4bfdc4e82c7e7abb29ddde51856e88361835c1c5b59ff7116c6277664ea27",
+      "parameter_seeds": [
+        1100000001,
+        1100138192,
+        1100276383,
+        1100414574,
+        1100552765,
+        1100690956,
+        1100829147,
+        1100967338,
+        1101105529,
+        1101243720,
+        1101381911,
+        1101520102
+      ],
+      "N": 48
+    },
+    "test_id96": {
+      "sha256": "1edfb7a5522983eb7464288cff1293c0eef695345e80624d1c4d901fc7c61af0",
+      "parameter_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ],
+      "N": 96
+    },
+    "test_material96": {
+      "sha256": "86bf6c9389231a455c0fe16587e097232ead8f79f6f712c18327e9cf3c386304",
+      "parameter_seeds": [
+        1100000001,
+        1100138192,
+        1100276383,
+        1100414574,
+        1100552765,
+        1100690956,
+        1100829147,
+        1100967338,
+        1101105529,
+        1101243720,
+        1101381911,
+        1101520102
+      ],
+      "N": 96
+    },
+    "test_id192": {
+      "sha256": "00a6478579baf74cd4c1893483e47aa0da99d2f755005a982c5feee144112813",
+      "parameter_seeds": [
+        1000000001,
+        1000138192,
+        1000276383,
+        1000414574,
+        1000552765,
+        1000690956,
+        1000829147,
+        1000967338,
+        1001105529,
+        1001243720,
+        1001381911,
+        1001520102
+      ],
+      "N": 192
+    }
+  },
+  "completed": true,
+  "completed_utc": "2026-12-02T13:01:56Z",
+  "timing_rows": 900,
+  "repeated_source_rows": 200,
+  "environment_after": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "threads_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "pyamg": "5.4.1",
+    "threadpoolctl": "3.7.0",
+    "psutil": "7.2.2",
+    "physical_cpus": 20,
+    "system_cpu_percent": 7.0,
+    "available_memory_bytes": 49768538112,
+    "process_rss_bytes": 713572352,
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+        "version": "0.3.34.106.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": "libiomp5md.dll",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": "libiompstubs5md.dll",
+        "version": null
+      }
+    ]
+  }
+}

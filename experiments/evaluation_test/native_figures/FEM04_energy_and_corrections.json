@@ -1,0 +1,160 @@
+{
+  "name": "FEM04_energy_and_corrections",
+  "caption": "Spatial effect of two G12 correction cycles for the fixed material-shift case (seed 1100000001). The upper row shows the cell-average density $d_E=k|\\nabla e|^2+\\beta e^2$ on a common logarithmic scale. The lower row shows the two successive temperature changes and the initial-minus-final local error-energy density. Positive values in the last panel indicate a local decrease; negative values indicate a local increase. Global energy reduction does not require every cell contribution to decrease. Zero energy values, if present, use the lower color limit.",
+  "png": "FEM04_energy_and_corrections.png",
+  "pdf": "FEM04_energy_and_corrections.pdf",
+  "png_pixels": [
+    3600,
+    2587
+  ],
+  "panels": [
+    {
+      "panel": "a",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "Legacy_FE-CoNO:energy_error",
+      "label": "FE-CoNO + balance",
+      "color_label": "Energy-error density",
+      "display_label": "FE-CoNO + balance",
+      "field_role": "energy_error",
+      "association": "cell",
+      "group": "energy",
+      "range": [
+        1.8918702729249674e-10,
+        0.004218047912629377
+      ],
+      "colormap": "magma",
+      "logarithmic": true,
+      "raw_min": 1.8804363152849173e-07,
+      "raw_max": 0.004218047912629377,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_a.png"
+    },
+    {
+      "panel": "b",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy:energy_error",
+      "label": "Energy-trained FNO",
+      "color_label": "Energy-error density",
+      "display_label": "Energy-trained FNO",
+      "field_role": "energy_error",
+      "association": "cell",
+      "group": "energy",
+      "range": [
+        1.8918702729249674e-10,
+        0.004218047912629377
+      ],
+      "colormap": "magma",
+      "logarithmic": true,
+      "raw_min": 4.376029298795716e-08,
+      "raw_max": 0.0011933453190775347,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_b.png"
+    },
+    {
+      "panel": "c",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy_cycle12x2:energy_error",
+      "label": "Energy FNO + two G12 cycles",
+      "color_label": "Energy-error density",
+      "display_label": "Energy FNO + G12\n(two cycles)",
+      "field_role": "energy_error",
+      "association": "cell",
+      "group": "energy",
+      "range": [
+        1.8918702729249674e-10,
+        0.004218047912629377
+      ],
+      "colormap": "magma",
+      "logarithmic": true,
+      "raw_min": 1.8918702729249674e-10,
+      "raw_max": 2.560291109881764e-05,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_c.png"
+    },
+    {
+      "panel": "d",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy_cycle12-factored_energy",
+      "label": "First-cycle temperature change",
+      "color_label": "$u_{1}-u_{0}$",
+      "display_label": "First-cycle\ntemperature change",
+      "field_role": "physical_field",
+      "association": "point",
+      "group": "change",
+      "range": [
+        -0.0011686179932033636,
+        0.0011686179932033636
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.0011686179932033636,
+      "raw_max": 0.0011008209889533938,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_d.png"
+    },
+    {
+      "panel": "e",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy_cycle12x2-factored_energy_cycle12",
+      "label": "Second-cycle temperature change",
+      "color_label": "$u_{2}-u_{1}$",
+      "display_label": "Second-cycle\ntemperature change",
+      "field_role": "physical_field",
+      "association": "point",
+      "group": "change",
+      "range": [
+        -0.0011686179932033636,
+        0.0011686179932033636
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -0.00014544693793469565,
+      "raw_max": 0.0004245420979124004,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_e.png"
+    },
+    {
+      "panel": "f",
+      "case": "test_material_first_case.npz",
+      "case_index": 0,
+      "seed": 1100000001,
+      "field": "factored_energy:energy_error-factored_energy_cycle12x2:energy_error",
+      "label": "Local change in error energy",
+      "color_label": "$d_{E,0}-d_{E,2}$",
+      "display_label": "Local change in\nerror energy",
+      "field_role": "physical_field",
+      "association": "cell",
+      "group": "energy_difference",
+      "range": [
+        -0.0011760567170444461,
+        0.0011760567170444461
+      ],
+      "colormap": "RdBu_r",
+      "logarithmic": false,
+      "raw_min": -1.1547978650010426e-06,
+      "raw_max": 0.0011760567170444461,
+      "zero_count": 0,
+      "vector_scale": null,
+      "native_image": "native_panels/FEM04_energy_and_corrections_f.png"
+    }
+  ],
+  "native_panel_pixels": 1800,
+  "q1_visual_subdivisions": 4,
+  "png_sha256": "45007ad06a98fc9519c36c8572a420ca21e2fa154cd3cd8372c91fea12db47df",
+  "pdf_sha256": "127db6b8f71f91878a6651574d1b8cfa6c1ae68d98621b9cd30f499015295179"
+}

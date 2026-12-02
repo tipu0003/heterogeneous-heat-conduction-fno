@@ -1,0 +1,17 @@
+{
+  "variant": "normalized",
+  "seed": 11,
+  "epochs": 110,
+  "batch": 24,
+  "width": 30,
+  "modes": 10,
+  "parameters": 1445949,
+  "loss": "relative representation L2",
+  "precision": "FP32 network, FFT, FE loss",
+  "scale": 1.8680299520492554,
+  "train_sha256": "d75ca656de39c981f932e256ccdd64ce52e3474dbb15d7496c2d8d736eda31a0",
+  "val_sha256": "833cc1b4d21997617ccc83ec1832d8dfd9638e88a18c864fe049daa6c691efc7",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA RTX A1000",
+  "thread_count": 2
+}

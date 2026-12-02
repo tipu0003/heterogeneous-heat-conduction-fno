@@ -1,0 +1,20 @@
+{
+  "variant": "factored_energy",
+  "architecture": "UNet",
+  "method": "UNet_factored_energy",
+  "seed": 47,
+  "epochs": 110,
+  "batch": 24,
+  "width": null,
+  "modes": null,
+  "parameters": 208897,
+  "loss": "relative representation L2 + 0.3 relative diffusion energy",
+  "precision": "FP32 network, FFT, FE loss",
+  "scale": 0.10455870628356934,
+  "train_sha256": "d75ca656de39c981f932e256ccdd64ce52e3474dbb15d7496c2d8d736eda31a0",
+  "val_sha256": "833cc1b4d21997617ccc83ec1832d8dfd9638e88a18c864fe049daa6c691efc7",
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "gpu": "CPU",
+  "thread_count": 8
+}

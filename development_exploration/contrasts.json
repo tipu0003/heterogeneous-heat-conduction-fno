@@ -1,0 +1,128 @@
+[
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('region_degree1', 'zero') cycles2",
+    "metric": "fluct",
+    "mean_proposed": 0.00863078246027486,
+    "mean_competitor": 0.011389670416000868,
+    "reduction_percent": 24.222719841393857,
+    "win_cases": 27,
+    "difference": -0.0027588879557260085,
+    "ci95": [
+      -0.0038463160225856692,
+      -0.0017971796246745028
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('region_degree1', 'zero') cycles2",
+    "metric": "flux",
+    "mean_proposed": 0.03572085758524941,
+    "mean_competitor": 0.044521090939357015,
+    "reduction_percent": 19.766436914348205,
+    "win_cases": 23,
+    "difference": -0.008800233354107607,
+    "ci95": [
+      -0.013970386902929377,
+      -0.0034652080146881105
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('region_degree1', 'zero') cycles2",
+    "metric": "spatial_energy",
+    "mean_proposed": 0.02980328490999453,
+    "mean_competitor": 0.03674512587823258,
+    "reduction_percent": 18.891868791638355,
+    "win_cases": 23,
+    "difference": -0.006941840968238048,
+    "ci95": [
+      -0.010577742351996704,
+      -0.003542873169486723
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'NN') cycles2",
+    "metric": "fluct",
+    "mean_proposed": 0.00863078246027486,
+    "mean_competitor": 0.48191435265818205,
+    "reduction_percent": 98.20906299788157,
+    "win_cases": 32,
+    "difference": -0.47328357019790723,
+    "ci95": [
+      -0.5516369082866177,
+      -0.39435096681783394
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'NN') cycles2",
+    "metric": "flux",
+    "mean_proposed": 0.03572085758524941,
+    "mean_competitor": 0.15756298260988866,
+    "reduction_percent": 77.32915625639625,
+    "win_cases": 32,
+    "difference": -0.12184212502463924,
+    "ci95": [
+      -0.15670530647926975,
+      -0.08972444443063925
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'NN') cycles2",
+    "metric": "spatial_energy",
+    "mean_proposed": 0.02980328490999453,
+    "mean_competitor": 0.37407428744215065,
+    "reduction_percent": 92.03278976649698,
+    "win_cases": 32,
+    "difference": -0.3442710025321561,
+    "ci95": [
+      -0.4162340400520401,
+      -0.27256412747671466
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'zero') cycles2",
+    "metric": "fluct",
+    "mean_proposed": 0.00863078246027486,
+    "mean_competitor": 0.5371451308789075,
+    "reduction_percent": 98.39321219459764,
+    "win_cases": 32,
+    "difference": -0.5285143484186325,
+    "ci95": [
+      -0.6089636154760172,
+      -0.443541100205554
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'zero') cycles2",
+    "metric": "flux",
+    "mean_proposed": 0.03572085758524941,
+    "mean_competitor": 0.1991733574306595,
+    "reduction_percent": 82.06544386957712,
+    "win_cases": 31,
+    "difference": -0.16345249984541008,
+    "ci95": [
+      -0.21062616181193014,
+      -0.12096799078001927
+    ]
+  },
+  {
+    "proposed": "region_degree1 NN cycles2",
+    "competitor": "('geometric', 'zero') cycles2",
+    "metric": "spatial_energy",
+    "mean_proposed": 0.02980328490999453,
+    "mean_competitor": 0.42645527744286205,
+    "reduction_percent": 93.01139263917594,
+    "win_cases": 32,
+    "difference": -0.39665199253286754,
+    "ci95": [
+      -0.4755492361173969,
+      -0.315678449297943
+    ]
+  }
+]

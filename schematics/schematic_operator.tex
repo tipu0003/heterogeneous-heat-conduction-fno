@@ -1,0 +1,98 @@
+\documentclass[tikz,border=1.4mm]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usetikzlibrary{arrows.meta,calc,patterns,shapes.geometric,positioning}
+\definecolor{ink}{HTML}{1E2B3A}
+\definecolor{steel}{HTML}{587082}
+\definecolor{violet}{HTML}{593694}
+\definecolor{blueop}{HTML}{2865AA}
+\definecolor{learn}{HTML}{B94724}
+\definecolor{tealop}{HTML}{007B70}
+\definecolor{gold}{HTML}{DC9C18}
+\definecolor{paperblue}{HTML}{EFF6F9}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\txt}{\fontsize{9.0}{10.5}\selectfont}
+\newcommand{\stxt}{\fontsize{8.1}{9.4}\selectfont}
+\newcommand{\panel}{\bfseries\fontsize{9.8}{11.3}\selectfont}
+\tikzset{
+  arr/.style={-{Latex[length=2.0mm,width=1.35mm]},draw=ink,line width=.70pt},
+  wires/.style={draw=ink,line width=.70pt},
+  axis/.style={-{Latex[length=1.4mm,width=1.0mm]},draw=ink,line width=.53pt},
+  guide/.style={draw=steel,line width=.40pt,densely dashed},
+  label/.style={inner sep=0pt,align=center},
+  leftlabel/.style={inner sep=0pt,anchor=west,align=left}
+}
+
+% An oblique view of a feature tensor or channel matrix.
+\newcommand{\tensorvol}[8]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \filldraw[fill=#7!35,draw=#7,line width=.70pt] (0,#4)--++(#5,#6)--++(#3,0)--++(-#5,-#6)--cycle;
+  \filldraw[fill=#7!46,draw=#7,line width=.70pt] (#3,0)--++(#5,#6)--++(0,#4)--++(-#5,-#6)--cycle;
+  \filldraw[fill=#7!11,draw=#7,line width=.85pt] (0,0) rectangle (#3,#4);
+  \node[label,text=#7] at (#3/2,#4/2) {#8};
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\txt,text=ink,line cap=round,line join=round]
+
+\path[use as bounding box] (0,0) rectangle (164,86);
+\node[leftlabel,font=\panel] at (0,83.5) {(a) Fluctuation predictor};
+% Feature volumes and learned channel transformations.
+\tensorvol{.8}{63}{11}{12}{2}{2}{violet}{$X$}
+\draw[arr] (14.3,69)--(28.3,69) node[midway,above=1mm,text=learn,font=\stxt] {lift};
+\tensorvol{29}{63}{10}{12}{2.5}{2.5}{violet}{$a_0$}
+\draw[arr] (42,69)--(49,69);
+\foreach \i in {3,2,1,0}{
+ \begin{scope}[shift={({50+\i*2.1},{63+\i*.9})}]
+  \filldraw[draw=learn,line width=.70pt,fill=learn!16] (0,0) rectangle (21.5,12);
+ \end{scope}
+}
+\node[label,text=learn] at (60.7,69) {$\mathcal B_\ell$};
+\draw[arr] (79,69)--(85,69);
+\tensorvol{85.6}{63}{10}{12}{2.5}{2.5}{violet}{$a_4$}
+\draw[arr] (98.7,69)--(113.2,69) node[midway,above=1mm,text=learn,font=\stxt] {head};
+\tensorvol{114}{63}{10}{12}{1.2}{1.2}{violet}{$\widehat w$}
+\draw[arr] (126.2,69)--(136,69);
+\draw[tealop,line width=.85pt,fill=tealop!8] (136.7,62.5) rectangle (163,75.5);
+\node[label,text=tealop] at (150,69) {$\mu\one+sP_b\widehat w$};
+\node[label,font=\stxt] at (7,58.1) {$N{\times}N{\times}5$};
+\node[label,font=\stxt] at (36,58.1) {30 channels};
+\node[label,font=\stxt] at (64,58.1) {4 Fourier blocks};
+\node[label,font=\stxt] at (107,58.1) {$30{\to}64{\to}1$};
+\node[label,font=\stxt] at (150,58.1) {reconstruction};
+\draw[ink!45,line width=.45pt] (0,52.2)--(164,52.2);
+\node[leftlabel,font=\panel] at (0,47.7) {(b) Spectral and local paths in block $\ell$};
+% A real 2-D FFT has a full first axis and a one-sided second axis.
+\tensorvol{1}{18.6}{10}{12}{2.4}{2.0}{violet}{$a_{\ell-1}$}
+\coordinate (br) at (18.9,24.6);
+\draw[wires] (14.1,24.6)--(br);
+\fill[ink] (br) circle (.53);
+\draw[arr] (br)|-(32,33.8) node[pos=.80,above=1mm,font=\stxt] {$\mathcal F$};
+\begin{scope}[shift={(32.8,24.1)}]
+  \fill[paperblue] (0,0) rectangle (16,19.2);
+  \fill[learn!75] (0,15.2) rectangle (6.4,19.2);
+  \fill[learn!42] (0,0) rectangle (6.4,4);
+  \foreach \i in {1,...,24}{\draw[steel!23,line width=.10pt] ({\i*16/25},0)--++(0,19.2);}
+  \foreach \j in {1,...,47}{\draw[steel!23,line width=.10pt] (0,{\j*.4})--++(16,0);}
+  \draw[blueop,line width=.68pt] (0,0) rectangle (16,19.2);
+\end{scope}
+\draw[arr] (49.4,33.8)--(58.1,33.8);
+\tensorvol{58.8}{28.9}{16.5}{9.4}{2.4}{1.9}{learn}{$R^\pm_\ell$}
+\draw[wires] (78.1,33.8)--(103.9,33.8) node[midway,above=1mm,font=\stxt] {$\mathcal F^{-1}$};
+\draw[wires] (103.9,33.8)--(109.6,33.8)--(109.6,27.4);
+\draw[arr] (109.6,27.4)--(109.6,25.7);
+\draw[arr] (br)|-(58.1,11.8);
+\tensorvol{58.8}{7.1}{16.5}{9.4}{2.4}{1.9}{learn}{$W_\ell,c_\ell$}
+\draw[wires] (78.4,11.8)--(109.6,11.8)--(109.6,18.4);
+\draw[arr] (109.6,18.4)--(109.6,20.3);
+\node[circle,draw=ink,fill=white,inner sep=.55mm,line width=.65pt] at (109.6,23.0) {$+$};
+\draw[arr] (113.2,23.0)--(143.2,23.0) node[midway,above=1mm,font=\stxt] {$\sigma_\ell$};
+\tensorvol{144}{17.1}{13}{12}{2.4}{2.0}{violet}{$a_\ell$}
+\node[label,font=\stxt] at (40.5,19.9) {retained modes};
+\node[label,font=\stxt] at (69,23.3) {spectral weights};
+\node[label,font=\stxt] at (69,3.4) {pointwise weights};
+\node[label,font=\stxt] at (145,11.6) {$\sigma_{1:3}=\mathrm{GELU}$};
+\node[label,font=\stxt] at (145,6.8) {$\sigma_4=\mathrm{id}$};
+
+\end{tikzpicture}
+\end{document}
